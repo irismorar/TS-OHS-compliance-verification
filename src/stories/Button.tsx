@@ -30,7 +30,9 @@ export const Button = ({
       className={["storybook-button", `storybook-button--${size}`, mode].join(
         " ",
       )}
-      style={{ backgroundColor: primary ? "green" : "red" }}
+      style={{
+        backgroundColor: backgroundColor ?? (primary ? "green" : "red"),
+      }}
       {...props}
     >
       {label}
