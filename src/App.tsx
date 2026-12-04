@@ -1,6 +1,6 @@
 import "./App.css";
 import { StartAppPage } from "./components/pages/StartAppPage";
-import { HomePage } from "./components/pages/HomePage";
+import { CurrentUnitGeneralDataPage } from "./components/pages/CurrentUnitGeneralDataPage";
 import { VerificationChecklistsPage } from "./components/pages/VerificationChecklistsPage";
 import { WorkplaceChecklistPage } from "./components/pages/WorkplaceChecklistPage";
 import { WorkshopChecklistPage } from "./components/pages/WorkshopChecklistPage";
@@ -33,44 +33,127 @@ import { ExtremeTemperaturesChecklistPage } from "./components/pages/ExtremeTemp
 import { VibrationChecklistPage } from "./components/pages/VibrationChecklistPage";
 import { NoiseChecklistPage } from "./components/pages/NoiseChecklistPage";
 import { FormDocumentPage } from "./components/pages/FormDocumentPage";
+import { Route, Routes } from "react-router";
+import { ChecklistPageLayout } from "./components/ChecklistPageLayout/ChecklistPageLayout";
 
 export default function App() {
   return (
     <main className="min-h-dvh select-none bg-fixed bg-[linear-gradient(to_bottom,#c4d8f0_0%,#96b9e6_25%,#6798d8_50%,#386eb8_75%,#173f76_100%)]">
-      <StartAppPage />
-      <HomePage />
-      <VerificationChecklistsPage />
-      <WorkplaceChecklistPage />
-      <WorkshopChecklistPage />
-      <InternalAuditChecklistPage />
-      <MaintenanceChecklistPage />
-      <ManualHandlingOfLoadsAuditChecklistPage />
-      <WorkEquipmentChecklistPage />
-      <LoadHandlingUsingStackerTruckChecklistPage />
-      <LotoChecklistPage />
-      <LoadHandlingUsingManualPalletTruckChecklistPage />
-      <ElectricalChecklistPage />
-      <WorkAtHeightChecklistPage />
-      <WorkUsingLaddersChecklistPage />
-      <MetalRackingChecklistPage />
-      <ChemicalSubstanceChecklistPage />
-      <AdministrativeAreasChecklistPage />
-      <OfficeChecklistPage />
-      <OfficeEquipmentChecklistPage />
-      <HazardousAreasChecklistPage />
-      <BiologicalAgentsChecklistPage />
-      <CancerousAgentsChecklistPage />
-      <ChemicalAgentsChecklistPage />
-      <AtexChecklistPage />
-      <AsbestosChecklistPage />
-      <ElectromagneticFieldsChecklistPage />
-      <ManualHandlingChecklistPage />
-      <SharpToolsChecklistPage />
-      <OpticalRadiationChecklistPage />
-      <ExtremeTemperaturesChecklistPage />
-      <VibrationChecklistPage />
-      <NoiseChecklistPage />
-      <FormDocumentPage />
+      <Routes>
+        <Route index element={<StartAppPage />} />
+        <Route
+          path="informatii-unitate-verificata"
+          element={<CurrentUnitGeneralDataPage />}
+        />
+        <Route path="verificari">
+          <Route index element={<VerificationChecklistsPage />} />
+          <Route element={<ChecklistPageLayout />}>
+            <Route path="atelier" element={<WorkshopChecklistPage />} />
+            <Route
+              path="audit-intern"
+              element={<InternalAuditChecklistPage />}
+            />
+            <Route
+              path="audit-manipulare-manuala-a-sarcinilor"
+              element={<ManualHandlingOfLoadsAuditChecklistPage />}
+            ></Route>
+            <Route
+              path="birotica"
+              element={<OfficeEquipmentChecklistPage />}
+            ></Route>
+            <Route path="birouri" element={<OfficeChecklistPage />} />
+            <Route path="electrice" element={<ElectricalChecklistPage />} />
+            <Route
+              path="echipament-individual-de-munca"
+              element={<WorkEquipmentChecklistPage />}
+            />
+            <Route path="loto" element={<LotoChecklistPage />} />
+            <Route path="loc-de-munca" element={<WorkplaceChecklistPage />} />
+            <Route
+              path="lucru-la-inaltime"
+              element={<WorkAtHeightChecklistPage />}
+            />
+            <Route
+              path="lucru-pe-scari"
+              element={<WorkUsingLaddersChecklistPage />}
+            />
+            <Route
+              path="manipulare-sarcini-folosind-transpaleta-cu-catarg"
+              element={<LoadHandlingUsingStackerTruckChecklistPage />}
+            />
+            <Route
+              path="manipulare-sarcini-folosind-transpaleta-mecanica"
+              element={<LoadHandlingUsingManualPalletTruckChecklistPage />}
+            />
+            <Route path="mentenanta" element={<MaintenanceChecklistPage />} />
+            <Route
+              path="rafturi-metalice"
+              element={<MetalRackingChecklistPage />}
+            />
+            <Route
+              path="spatii-administrative"
+              element={<AdministrativeAreasChecklistPage />}
+            />
+            <Route
+              path="substante-chimice"
+              element={<ChemicalSubstanceChecklistPage />}
+            />
+            <Route
+              path="zone-periculoase"
+              element={<HazardousAreasChecklistPage />}
+            />
+            <Route
+              path="risc-specific-agenti-biologici"
+              element={<BiologicalAgentsChecklistPage />}
+            />
+            <Route
+              path="risc-specific-agenti-cancerigeni"
+              element={<CancerousAgentsChecklistPage />}
+            />
+            <Route
+              path="risc-specific-agenti-chimici"
+              element={<ChemicalAgentsChecklistPage />}
+            />
+            <Route
+              path="risc-specific-atmosfera-exploziva"
+              element={<AtexChecklistPage />}
+            />
+            <Route
+              path="risc-specific-azbest"
+              element={<AsbestosChecklistPage />}
+            />
+            <Route
+              path="risc-specific-campuri-electromagnetice"
+              element={<ElectromagneticFieldsChecklistPage />}
+            />
+            <Route
+              path="risc-specific-manipulare-manuala-a-maselor"
+              element={<ManualHandlingChecklistPage />}
+            />
+            <Route
+              path="risc-specific-obiecte-ascutite"
+              element={<SharpToolsChecklistPage />}
+            />
+            <Route
+              path="risc-specific-radiatii-optice-artificiale"
+              element={<OpticalRadiationChecklistPage />}
+            />
+            <Route
+              path="risc-specific-temperaturi-extreme"
+              element={<ExtremeTemperaturesChecklistPage />}
+            />
+            <Route
+              path="risc-specific-vibratii"
+              element={<VibrationChecklistPage />}
+            />
+            <Route
+              path="risc-specific-zgomot"
+              element={<NoiseChecklistPage />}
+            />
+          </Route>
+        </Route>
+        <Route path="raport-verificare" element={<FormDocumentPage />} />
+      </Routes>
     </main>
   );
 }

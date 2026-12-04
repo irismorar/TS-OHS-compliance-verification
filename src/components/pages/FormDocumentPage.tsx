@@ -1,45 +1,32 @@
 import { QUESTION_DEFAULT_ANSWER } from "../../data/QUESTION_DEFAULT_ANSWER";
 import { RiskPieChart } from "../RiskPieChart/RiskPieChart";
 import { useComplianceVerificationContext } from "../../ComplianceVerificationContext";
+import { RotateCcw } from "lucide-react";
+import { useNavigate } from "react-router";
 
 export function FormDocumentPage() {
   const complianceVerificationContext = useComplianceVerificationContext();
+  const navigate = useNavigate();
 
   const {
-    currentRoute,
-
     unitName,
     unitIdentificationNumber,
     unitRegisteredOfficeAddress,
-
     questionCategories,
-    computeQuestionRiskFactor,
-    verifiedAreaName,
-    setVerifiedAreaName,
-    isEditingVerifiedArea,
-    setIsEditingVerifiedArea,
+    verifiedSystemName,
     ssmWorkersNames,
-    setSsmWorkersName,
-    isEditingSsmWorkers,
-    setIsEditingSsmWorkers,
     preparedBy,
-    setPreparedBy,
-    isEditingPreparedBy,
-    setIsEditingPreparedBy,
-
+    resetVerificationDetails,
+    computeQuestionRiskFactor,
     computeRiskTotals,
   } = complianceVerificationContext;
-
-  if (currentRoute !== "finalDocument") {
-    return null;
-  }
 
   const reportCurrentDate = new Intl.DateTimeFormat("ro-RO", {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date());
 
-  const { totalLowRisks, totalMediumRisks, totalExtremeRisks } =
+  const { totalLowRisks, totalMediumRisks, totalCriticalRisks } =
     computeRiskTotals();
 
   return (
@@ -69,13 +56,13 @@ export function FormDocumentPage() {
 
           <dl className="grid grid-cols-2 gap-x-1 gap-y-3 text-sm print:text-xs">
             <div>
-              <dt className="font-bold text-slate-500">Nume unitate</dt>
+              <dt className="font-bold text-slate-500">Denumire unitate</dt>
               <dd>{unitName}</dd>
             </div>
 
             <div>
-              <dt className="font-bold text-slate-500">Data</dt>
-              <dd>{reportCurrentDate}</dd>
+              <dt className="font-bold text-slate-500">Sistem verificat</dt>
+              <dd>{verifiedSystemName}</dd>
             </div>
 
             <div>
@@ -84,97 +71,19 @@ export function FormDocumentPage() {
             </div>
 
             <div>
-              <dt className="font-bold text-slate-500">
-                Reprezentanți SSM unitate
-              </dt>
-              <dd>
-                {isEditingSsmWorkers ? (
-                  <input
-                    type="text"
-                    className="w-70 rounded-lg border border-slate-300 bg-white/80 px-2 py-1 shadow-sm placeholder-slate-300 transition-all duration-200 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100"
-                    value={ssmWorkersNames}
-                    onChange={(event) => {
-                      setSsmWorkersName(event.target.value);
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") {
-                        if (ssmWorkersNames.trim()) {
-                          setIsEditingSsmWorkers(false);
-                        }
-                      }
-                    }}
-                  ></input>
-                ) : (
-                  <span onDoubleClick={() => setIsEditingSsmWorkers(true)}>
-                    {ssmWorkersNames}
-                  </span>
-                )}
-              </dd>
+              <dt className="font-bold text-slate-500">Data</dt>
+              <dd>{reportCurrentDate}</dd>
             </div>
 
             <div>
               <dt className="font-bold text-slate-500">J/Ro</dt>
               <dd>{unitIdentificationNumber}</dd>
             </div>
-
-            <div>
-              <dt className="font-bold text-slate-500">Întocmit de</dt>
-              <dd>
-                {isEditingPreparedBy ? (
-                  <input
-                    type="text"
-                    className="w-70 rounded-lg border border-slate-300 bg-white/80 px-2 py-1 shadow-sm placeholder-slate-300 transition-all duration-200 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100"
-                    value={preparedBy}
-                    onChange={(event) => {
-                      setPreparedBy(event.target.value);
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") {
-                        if (preparedBy.trim()) {
-                          setIsEditingPreparedBy(false);
-                        }
-                      }
-                    }}
-                  ></input>
-                ) : (
-                  <span onDoubleClick={() => setIsEditingPreparedBy(true)}>
-                    {preparedBy}
-                  </span>
-                )}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="font-bold text-slate-500">Sistem verificat</dt>
-              <dd>
-                {isEditingVerifiedArea ? (
-                  <input
-                    type="text"
-                    className="w-70 rounded-lg border border-slate-300 bg-white/80 px-2 py-1 shadow-sm placeholder-slate-300 transition-all duration-200 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100"
-                    value={verifiedAreaName}
-                    onChange={(event) => {
-                      setVerifiedAreaName(event.target.value);
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") {
-                        if (verifiedAreaName.trim()) {
-                          setIsEditingVerifiedArea(false);
-                        }
-                      }
-                    }}
-                  ></input>
-                ) : (
-                  <span onDoubleClick={() => setIsEditingVerifiedArea(true)}>
-                    {verifiedAreaName}
-                  </span>
-                )}
-              </dd>
-            </div>
           </dl>
         </section>
 
         <section className="mb-10 text-md font-bold text-slate-800 text-justify print:text-md print:text-base">
-          <p className="mb-3 border-b border-slate-400 pb-2 text-xl font-black uppercase text-slate-900 print:text-base">
+          <p className="mb-3 border-b border-slate-400 pb-2 text-xl font-black uppercase text-red-600 print:text-base">
             Atenție!
           </p>
           <p>
@@ -234,7 +143,7 @@ export function FormDocumentPage() {
                     );
 
                     const riskClass =
-                      riskFactor === "EXTREM"
+                      riskFactor === "CRITIC"
                         ? "text-red-700"
                         : riskFactor === "MEDIU"
                           ? "text-orange-400"
@@ -243,7 +152,7 @@ export function FormDocumentPage() {
                             : "text-slate-500";
 
                     const priority =
-                      riskFactor === "EXTREM"
+                      riskFactor === "CRITIC"
                         ? "Măsură imediată"
                         : riskFactor === "MEDIU"
                           ? "Măsură prioritară"
@@ -314,7 +223,7 @@ export function FormDocumentPage() {
                 className="mx-auto h-80 w-80 print:h-52 print:w-52"
                 low={totalLowRisks}
                 medium={totalMediumRisks}
-                extreme={totalExtremeRisks}
+                critical={totalCriticalRisks}
               />
             </section>
 
@@ -327,11 +236,11 @@ export function FormDocumentPage() {
                 <div className="flex items-center justify-between gap-6">
                   <div className="flex items-center gap-3">
                     <span className="h-5 w-5 rounded-full bg-red-600 print:h-4 print:w-4"></span>
-                    <span>Risc extrem</span>
+                    <span>Risc critic</span>
                   </div>
 
                   <span className="font-bold text-red-700">
-                    {totalExtremeRisks}
+                    {totalCriticalRisks}
                   </span>
                 </div>
 
@@ -362,7 +271,7 @@ export function FormDocumentPage() {
         </section>
 
         <section>
-          <p className="mb-3 border-b border-slate-400 pb-2 text-xl font-black uppercase text-slate-900 print:text-base">
+          <p className="mb-3 border-b border-slate-400 pb-2 text-xl font-black uppercase text-red-600 print:text-base">
             Atenție!
           </p>
           <p className="mb-20 text-md font-bold text-slate-800 text-justify print:text-md">
@@ -386,6 +295,17 @@ export function FormDocumentPage() {
             <p className="text-right">{preparedBy || "Nume și semnătură"}</p>
           </div>
         </footer>
+
+        <button
+          onClick={() => {
+            resetVerificationDetails();
+            navigate("/informatii-unitate-verificata");
+          }}
+          className="ml-auto mt-6 flex items-center gap-1 rounded-xl border border-blue-600 bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-700 hover:bg-blue-700 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 print:hidden"
+        >
+          <span className="uppercase">Începe o nouă verificare</span>
+          <RotateCcw />
+        </button>
       </section>
     </main>
   );

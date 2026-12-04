@@ -8,22 +8,20 @@ import {
 import { QuestionCard } from "../ui/QuestionCard";
 import { QuestionsFormMain } from "../ui/QuestionsFormMain";
 import { QuestionsFormHeader } from "../ui/QuestionsFormHeader";
-import { QuestionsProgressBar } from "../ui/QuestionsProgressBar";
 import { RiskTable } from "../RiskTable/RiskTable";
 import { useComplianceVerificationContext } from "../../ComplianceVerificationContext";
+import { useNavigate } from "react-router";
 
 export function ChemicalSubstanceChecklistPage() {
   const complianceVerificationContext = useComplianceVerificationContext();
+  const navigate = useNavigate();
 
   const {
-    currentRoute,
     questionCategories,
     firstUnansweredQuestionCategoryIndex,
     firstUnansweredQuestionIndex,
     areAllQuestionsAnswered,
     firstUnansweredQuestionRef,
-    setVerificationChecklistsPage,
-    setDocumentPage,
     computeQuestionRiskFactor,
     setQuestionAnswer,
     setQuestionSeverity,
@@ -55,19 +53,13 @@ export function ChemicalSubstanceChecklistPage() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  if (currentRoute !== "chemicalSubstanceChecklist") {
-    return null;
-  }
-
   return (
     <>
-      <QuestionsProgressBar questionCategories={questionCategories} />
       <QuestionsFormHeader checklistSelectionName="substanțe chimice" />
       <QuestionsFormMain
-        handleClickBack={setVerificationChecklistsPage}
         handleClickForward={() => {
           if (areAllQuestionsAnswered) {
-            setDocumentPage();
+            navigate("/raport-verificare");
           } else {
             alert(
               "Vă rugăm să răspundeți la toate întrebările înainte de a continua.",
@@ -103,14 +95,14 @@ export function ChemicalSubstanceChecklistPage() {
                 );
 
                 const getRiskFactorBadgeClass = (
-                  risk: "EXTREM" | "MEDIU" | "SCĂZUT" | null,
+                  risk: "CRITIC" | "MEDIU" | "SCĂZUT" | null,
                 ): string => {
                   switch (risk) {
                     case "SCĂZUT":
                       return "border border-green-400/40 bg-green-400/20 text-green-200";
                     case "MEDIU":
                       return "border border-amber-400/40 bg-amber-400/20 text-amber-200";
-                    case "EXTREM":
+                    case "CRITIC":
                       return "border border-red-400/40 bg-red-400/20 text-red-200";
                     default:
                       return "";
@@ -121,14 +113,14 @@ export function ChemicalSubstanceChecklistPage() {
                   getRiskFactorBadgeClass(riskFactor);
 
                 const getMeasuresPriorityLevel = (
-                  risk: "EXTREM" | "MEDIU" | "SCĂZUT" | null,
+                  risk: "CRITIC" | "MEDIU" | "SCĂZUT" | null,
                 ): string | null => {
                   switch (risk) {
                     case "SCĂZUT":
                       return "Menținerea măsurii";
                     case "MEDIU":
                       return "Măsură prioritară";
-                    case "EXTREM":
+                    case "CRITIC":
                       return "Măsură imediată";
                     default:
                       return null;
@@ -139,7 +131,7 @@ export function ChemicalSubstanceChecklistPage() {
                   getMeasuresPriorityLevel(riskFactor);
 
                 const showAdditionalNotesInput =
-                  riskFactor === "EXTREM" || riskFactor === "MEDIU";
+                  riskFactor === "CRITIC" || riskFactor === "MEDIU";
 
                 return (
                   <QuestionCard

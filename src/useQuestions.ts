@@ -387,7 +387,7 @@ export function useQuestions() {
   );
 
   const computeRiskTotals = useCallback(() => {
-    let totalExtremeRisks = 0;
+    let totalCriticalRisks = 0;
     let totalMediumRisks = 0;
     let totalLowRisks = 0;
 
@@ -401,8 +401,8 @@ export function useQuestions() {
             item.severity === question.severity &&
             item.probability === question.probability,
         );
-        if (combination?.riskFactor === "EXTREM") {
-          totalExtremeRisks++;
+        if (combination?.riskFactor === "CRITIC") {
+          totalCriticalRisks++;
         } else if (combination?.riskFactor === "MEDIU") {
           totalMediumRisks++;
         } else if (combination?.riskFactor === "SCĂZUT") {
@@ -411,8 +411,50 @@ export function useQuestions() {
       });
     });
 
-    return { totalExtremeRisks, totalMediumRisks, totalLowRisks };
+    return { totalCriticalRisks, totalMediumRisks, totalLowRisks };
   }, [questionCategories]);
+
+  // Development helper: fills every unanswered question with random values
+  const autoFillUnansweredQuestions = useCallback(() => {
+    if (!import.meta.env.DEV) {
+      return;
+    }
+
+    const randomLevel = () => (Math.floor(Math.random() * 4) + 1) as 1 | 2 | 3 | 4;
+
+    setQuestionCategories((prevCategories) =>
+      prevCategories.map((category) => ({
+        ...category,
+        questions: category.questions.map((question) => {
+          if (
+            question.questionAnswer !== null &&
+            question.severity !== null &&
+            question.probability !== null
+          ) {
+            return question;
+          }
+
+          const severity = randomLevel();
+          const probability = randomLevel();
+          const riskFactor = RISK_FACTOR_COMBINATIONS.find(
+            (item) =>
+              item.severity === severity && item.probability === probability,
+          )?.riskFactor;
+
+          return {
+            ...question,
+            questionAnswer: Math.random() < 0.7,
+            severity,
+            probability,
+            additionalNotes:
+              riskFactor === "CRITIC" || riskFactor === "MEDIU"
+                ? "[dev] observație generată automat"
+                : "",
+          };
+        }),
+      })),
+    );
+  }, []);
 
   return {
     questionCategories,
@@ -429,6 +471,7 @@ export function useQuestions() {
     setQuestionAdditionalNotes,
     computeQuestionRiskFactor,
     computeRiskTotals,
+    autoFillUnansweredQuestions,
   };
 }
 

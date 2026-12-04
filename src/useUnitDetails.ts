@@ -5,17 +5,26 @@ export function useUnitDetails() {
   const [unitIdentificationNumber, setUnitIdentificationNumber] = useState("");
   const [unitRegisteredOfficeAddress, setUnitRegisteredOfficeAddress] =
     useState("");
-  const [verifiedAreaName, setVerifiedAreaName] = useState("");
-  const [isEditingVerifiedArea, setIsEditingVerifiedArea] = useState(true);
+  const [verifiedSystemName, setVerifiedSystemName] = useState("");
   const [ssmWorkersNames, setSsmWorkersName] = useState("");
-  const [isEditingSsmWorkers, setIsEditingSsmWorkers] = useState(true);
   const [preparedBy, setPreparedBy] = useState("");
-  const [isEditingPreparedBy, setIsEditingPreparedBy] = useState(true);
 
   const areUnitDetailsFilled =
     unitName.trim() !== "" &&
     unitIdentificationNumber.trim() !== "" &&
     unitRegisteredOfficeAddress.trim() !== "";
+
+  const areVerificationDetailsFilled =
+    verifiedSystemName.trim() !== "" &&
+    ssmWorkersNames.trim() !== "" &&
+    preparedBy.trim() !== "";
+
+  // Clears the current verification's details; the unit details are kept
+  function resetVerificationDetails() {
+    setVerifiedSystemName("");
+    setSsmWorkersName("");
+    setPreparedBy("");
+  }
 
   return {
     unitName,
@@ -25,17 +34,13 @@ export function useUnitDetails() {
     unitRegisteredOfficeAddress,
     setUnitRegisteredOfficeAddress,
     areUnitDetailsFilled,
-    verifiedAreaName,
-    setVerifiedAreaName,
-    isEditingVerifiedArea,
-    setIsEditingVerifiedArea,
+    areVerificationDetailsFilled,
+    verifiedSystemName,
+    setVerifiedSystemName,
     ssmWorkersNames,
     setSsmWorkersName,
-    isEditingSsmWorkers,
-    setIsEditingSsmWorkers,
     preparedBy,
     setPreparedBy,
-    isEditingPreparedBy,
-    setIsEditingPreparedBy,
+    resetVerificationDetails,
   };
 }

@@ -1,47 +1,12 @@
 import { ChecklistSelectionButton } from "../ui/ChecklistSelectionButton";
 import { useComplianceVerificationContext } from "../../ComplianceVerificationContext";
+import { Link, useResolvedPath } from "react-router";
 
 export function VerificationChecklistsPage() {
+  const { pathname } = useResolvedPath("");
   const complianceVerificationContext = useComplianceVerificationContext();
 
-  const {
-    currentRoute,
-    setWorkshopChecklistPage,
-    setWorkplaceChecklistPage,
-    setBiologicalAgentsChecklistPage,
-    setCancerousAgentsChecklistPage,
-    setChemicalAgentsChecklistPage,
-    setAtexChecklistPage,
-    setAsbestosCkecklistPage,
-    setElectromagneticFieldsCkecklistPage,
-    setManualHandlingChecklistPage,
-    setSharpToolsChecklistPage,
-    setOpticalRadiationChecklistPage,
-    setExtremeTemperaturesChecklistPage,
-    setVibrationChecklistPage,
-    setNoiseChecklistPage,
-    setInternalAuditChecklistPage,
-    setMaintenanceChecklistPage,
-    setManualHandlingOfLoadsAuditChecklistPage,
-    setWorkEquipmentChecklistPage,
-    setLoadHandlingUsingStackerTruckChecklistPage,
-    setLotoChecklistPage,
-    setLoadHandlingUsingManualPalletTruckChecklistPage,
-    setElectricalChecklistPage,
-    setWorkAtHeightChecklistPage,
-    setWorkUsingLaddersChecklistPage,
-    setMetalRackingChecklistPage,
-    setChemicalSubstanceChecklistPage,
-    setAdministrativeAreasChecklistPage,
-    setOfficeChecklistPage,
-    setOfficeEquipmentChecklistPage,
-    setHazardousAreasChecklistPage,
-    initChecklistQuestions,
-  } = complianceVerificationContext;
-
-  if (currentRoute !== "verificationChecklists") {
-    return null;
-  }
+  const { initChecklistQuestions } = complianceVerificationContext;
 
   return (
     <main className="flex min-h-dvh w-full flex-col">
@@ -64,172 +29,196 @@ export function VerificationChecklistsPage() {
 
           <ul className="space-y-3">
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("workshop");
-                  setWorkshopChecklistPage();
-                }}
-                checklistSelectionName={"atelier"}
-              />
+              <Link to={`${pathname}/atelier`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("workshop");
+                  }}
+                  checklistSelectionName={"atelier"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("internalAudit");
-                  setInternalAuditChecklistPage();
-                }}
-                checklistSelectionName={"audit intern"}
-              />
+              <Link to={`${pathname}/audit-intern`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("internalAudit");
+                  }}
+                  checklistSelectionName={"audit intern"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("manualHandlingOfLoadsAudit");
-                  setManualHandlingOfLoadsAuditChecklistPage();
-                }}
-                checklistSelectionName={
-                  "audit pentru manipularea manuală a sarcinilor"
-                }
-              />
+              <Link to={`${pathname}/audit-manipulare-manuala-a-sarcinilor`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("manualHandlingOfLoadsAudit");
+                  }}
+                  checklistSelectionName={
+                    "audit pentru manipularea manuală a sarcinilor"
+                  }
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("officeEquipment");
-                  setOfficeEquipmentChecklistPage();
-                }}
-                checklistSelectionName={"birotică"}
-              />
+              <Link to={`${pathname}/birotica`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("officeEquipment");
+                  }}
+                  checklistSelectionName={"birotică"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("office");
-                  setOfficeChecklistPage();
-                }}
-                checklistSelectionName={"birouri"}
-              />
+              <Link to={`${pathname}/birouri`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("office");
+                  }}
+                  checklistSelectionName={"birouri"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("electrical");
-                  setElectricalChecklistPage();
-                }}
-                checklistSelectionName={"electrice"}
-              />
+              <Link to={`${pathname}/electrice`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("electrical");
+                  }}
+                  checklistSelectionName={"electrice"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("workEquipment");
-                  setWorkEquipmentChecklistPage();
-                }}
-                checklistSelectionName={"echipament individual de muncă"}
-              />
+              <Link to={`${pathname}/echipament-individual-de-munca`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("workEquipment");
+                  }}
+                  checklistSelectionName={"echipament individual de muncă"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("loto");
-                  setLotoChecklistPage();
-                }}
-                checklistSelectionName={"LOTO"}
-              />
+              <Link to={`${pathname}/loto`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("loto");
+                  }}
+                  checklistSelectionName={"LOTO"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("workplace");
-                  setWorkplaceChecklistPage();
-                }}
-                checklistSelectionName={"loc de muncă"}
-              />
+              <Link to={`${pathname}/loc-de-munca`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("workplace");
+                  }}
+                  checklistSelectionName={"loc de muncă"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("workAtHeight");
-                  setWorkAtHeightChecklistPage();
-                }}
-                checklistSelectionName={"lucru la înălțime"}
-              />
+              <Link to={`${pathname}/lucru-la-inaltime`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("workAtHeight");
+                  }}
+                  checklistSelectionName={"lucru la înălțime"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("workUsingLadders");
-                  setWorkUsingLaddersChecklistPage();
-                }}
-                checklistSelectionName={"lucru pe scări"}
-              />
+              <Link to={`${pathname}/lucru-pe-scari`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("workUsingLadders");
+                  }}
+                  checklistSelectionName={"lucru pe scări"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("loadHandlingUsingStackerTruck");
-                  setLoadHandlingUsingStackerTruckChecklistPage();
-                }}
-                checklistSelectionName={
-                  "manipulare sarcini folosind transpaleta cu catarg"
-                }
-              />
+              <Link
+                to={`${pathname}/manipulare-sarcini-folosind-transpaleta-cu-catarg`}
+              >
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("loadHandlingUsingStackerTruck");
+                  }}
+                  checklistSelectionName={
+                    "manipulare sarcini folosind transpaleta cu catarg"
+                  }
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("loadHandlingUsingManualPalletTruck");
-                  setLoadHandlingUsingManualPalletTruckChecklistPage();
-                }}
-                checklistSelectionName={
-                  "manipulare sarcini folosind transpaleta mecanică"
-                }
-              />
+              <Link
+                to={`${pathname}/manipulare-sarcini-folosind-transpaleta-mecanica`}
+              >
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions(
+                      "loadHandlingUsingManualPalletTruck",
+                    );
+                  }}
+                  checklistSelectionName={
+                    "manipulare sarcini folosind transpaleta mecanică"
+                  }
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("maintenance");
-                  setMaintenanceChecklistPage();
-                }}
-                checklistSelectionName={"mentenanță"}
-              />
+              <Link to={`${pathname}/mentenanta`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("maintenance");
+                  }}
+                  checklistSelectionName={"mentenanță"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("metalRacking");
-                  setMetalRackingChecklistPage();
-                }}
-                checklistSelectionName={"rafturi metalice"}
-              />
+              <Link to={`${pathname}/rafturi-metalice`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("metalRacking");
+                  }}
+                  checklistSelectionName={"rafturi metalice"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("administrativeAreas");
-                  setAdministrativeAreasChecklistPage();
-                }}
-                checklistSelectionName={"spații administrative"}
-              />
+              <Link to={`${pathname}/spatii-administrative`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("administrativeAreas");
+                  }}
+                  checklistSelectionName={"spații administrative"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("chemicalSubstance");
-                  setChemicalSubstanceChecklistPage();
-                }}
-                checklistSelectionName={"substanțe chimice"}
-              />
+              <Link to={`${pathname}/substante-chimice`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("chemicalSubstance");
+                  }}
+                  checklistSelectionName={"substanțe chimice"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("hazardousAreas");
-                  setHazardousAreasChecklistPage();
-                }}
-                checklistSelectionName={"zone periculoase"}
-              />
+              <Link to={`${pathname}/zone-periculoase`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("hazardousAreas");
+                  }}
+                  checklistSelectionName={"zone periculoase"}
+                />
+              </Link>
             </li>
           </ul>
 
@@ -239,118 +228,134 @@ export function VerificationChecklistsPage() {
 
           <ul className="space-y-3">
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("biologicalAgents");
-                  setBiologicalAgentsChecklistPage();
-                }}
-                checklistSelectionName={"risc specific - agenți biologici"}
-              />
+              <Link to={`${pathname}/risc-specific-agenti-biologici`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("biologicalAgents");
+                  }}
+                  checklistSelectionName={"risc specific - agenți biologici"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("cancerousAgents");
-                  setCancerousAgentsChecklistPage();
-                }}
-                checklistSelectionName={"risc specific - agenți cancerigeni"}
-              />
+              <Link to={`${pathname}/risc-specific-agenti-cancerigeni`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("cancerousAgents");
+                  }}
+                  checklistSelectionName={"risc specific - agenți cancerigeni"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("chemicalAgents");
-                  setChemicalAgentsChecklistPage();
-                }}
-                checklistSelectionName={"risc specific - agenți chimici"}
-              />
+              <Link to={`${pathname}/risc-specific-agenti-chimici`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("chemicalAgents");
+                  }}
+                  checklistSelectionName={"risc specific - agenți chimici"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("atex");
-                  setAtexChecklistPage();
-                }}
-                checklistSelectionName={"risc specific - atmosferă explozivă"}
-              />
+              <Link to={`${pathname}/risc-specific-atmosfera-exploziva`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("atex");
+                  }}
+                  checklistSelectionName={"risc specific - atmosferă explozivă"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("asbestos");
-                  setAsbestosCkecklistPage();
-                }}
-                checklistSelectionName={"risc specific - azbest"}
-              />
+              <Link to={`${pathname}/risc-specific-azbest`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("asbestos");
+                  }}
+                  checklistSelectionName={"risc specific - azbest"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("electromagneticFields");
-                  setElectromagneticFieldsCkecklistPage();
-                }}
-                checklistSelectionName={
-                  "risc specific - câmpuri electromagnetice"
-                }
-              />
+              <Link to={`${pathname}/risc-specific-campuri-electromagnetice`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("electromagneticFields");
+                  }}
+                  checklistSelectionName={
+                    "risc specific - câmpuri electromagnetice"
+                  }
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("manualHandling");
-                  setManualHandlingChecklistPage();
-                }}
-                checklistSelectionName={
-                  "risc specific - manipulare manuală a maselor"
-                }
-              />
+              <Link
+                to={`${pathname}/risc-specific-manipulare-manuala-a-maselor`}
+              >
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("manualHandling");
+                  }}
+                  checklistSelectionName={
+                    "risc specific - manipulare manuală a maselor"
+                  }
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("sharpTools");
-                  setSharpToolsChecklistPage();
-                }}
-                checklistSelectionName={"risc specific - obiecte ascuțite"}
-              />
+              <Link to={`${pathname}/risc-specific-obiecte-ascutite`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("sharpTools");
+                  }}
+                  checklistSelectionName={"risc specific - obiecte ascuțite"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("opticalRadiation");
-                  setOpticalRadiationChecklistPage();
-                }}
-                checklistSelectionName={
-                  "risc specific - radiații optice artificiale"
-                }
-              />
+              <Link
+                to={`${pathname}/risc-specific-radiatii-optice-artificiale`}
+              >
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("opticalRadiation");
+                  }}
+                  checklistSelectionName={
+                    "risc specific - radiații optice artificiale"
+                  }
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("extremeTemperatures");
-                  setExtremeTemperaturesChecklistPage();
-                }}
-                checklistSelectionName={"risc specific - temperaturi extreme"}
-              />
+              <Link to={`${pathname}/risc-specific-temperaturi-extreme`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("extremeTemperatures");
+                  }}
+                  checklistSelectionName={"risc specific - temperaturi extreme"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("vibration");
-                  setVibrationChecklistPage();
-                }}
-                checklistSelectionName={"risc specific - vibrații"}
-              />
+              <Link to={`${pathname}/risc-specific-vibratii`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("vibration");
+                  }}
+                  checklistSelectionName={"risc specific - vibrații"}
+                />
+              </Link>
             </li>
             <li>
-              <ChecklistSelectionButton
-                handleClick={() => {
-                  initChecklistQuestions("noise");
-                  setNoiseChecklistPage();
-                }}
-                checklistSelectionName={"risc specific - zgomot"}
-              />
+              <Link to={`${pathname}/risc-specific-zgomot`}>
+                <ChecklistSelectionButton
+                  handleClick={() => {
+                    initChecklistQuestions("noise");
+                  }}
+                  checklistSelectionName={"risc specific - zgomot"}
+                />
+              </Link>
             </li>
           </ul>
         </div>
