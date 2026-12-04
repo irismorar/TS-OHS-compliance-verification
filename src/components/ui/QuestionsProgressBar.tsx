@@ -15,19 +15,24 @@ export function QuestionsProgressBar() {
       : 0;
 
   return (
-    <div
-      role="progressbar"
-      aria-label="Întrebări completate"
-      aria-valuemin={0}
-      aria-valuemax={questions.length}
-      aria-valuenow={answeredQuestionsCount}
-      title={`${answeredQuestionsCount} / ${questions.length} întrebări completate`}
-      className="fixed inset-x-0 top-0 z-40 h-1.5 bg-slate-950/20"
-    >
+    <div className="flex items-center gap-3">
       <div
-        className="h-full bg-blue-600 transition-[width] duration-500 ease-out"
-        style={{ width: `${progressPercentage}%` }}
-      />
+        role="progressbar"
+        aria-label="Întrebări completate"
+        aria-valuemin={0}
+        aria-valuemax={questions.length}
+        aria-valuenow={answeredQuestionsCount}
+        title={`${answeredQuestionsCount} / ${questions.length} întrebări completate`}
+        className="relative h-2 w-full overflow-hidden rounded-full bg-white/15"
+      >
+        <div
+          className="h-full rounded-full bg-blue-500 transition-[width] duration-500 ease-out"
+          style={{ width: `${progressPercentage}%` }}
+        />
+      </div>
+      <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-200">
+        {answeredQuestionsCount} / {questions.length}
+      </span>
     </div>
   );
 }
