@@ -13,7 +13,17 @@ export function CurrentUnitGeneralDataPage() {
     unitRegisteredOfficeAddress,
     setUnitRegisteredOfficeAddress,
     areUnitDetailsFilled,
+    verifiedSystemName,
+    setVerifiedSystemName,
+    ssmWorkersNames,
+    setSsmWorkersName,
+    preparedBy,
+    setPreparedBy,
+    areVerificationDetailsFilled,
   } = useComplianceVerificationContext();
+
+  const areAllDetailsFilled =
+    areUnitDetailsFilled && areVerificationDetailsFilled;
 
   const fields = [
     {
@@ -42,6 +52,33 @@ export function CurrentUnitGeneralDataPage() {
       minLength: 3,
       maxLength: 70,
       placeholder: "Ex.: str. ___ nr. ___ loc. ___ jud. ___",
+    },
+    {
+      id: "verified-system-name",
+      label: "Sistem verificat",
+      value: verifiedSystemName,
+      onChange: setVerifiedSystemName,
+      minLength: 2,
+      maxLength: 37,
+      placeholder: "Ex.: Atelierul de croitorie nr.2",
+    },
+    {
+      id: "ssm-workers-name",
+      label: "Reprezentanți SSM unitate",
+      value: ssmWorkersNames,
+      onChange: setSsmWorkersName,
+      minLength: 4,
+      maxLength: 13,
+      placeholder: "Ex.: Radu Ionescu, Ion Pop",
+    },
+    {
+      id: "verification-prepared-by",
+      label: "Verificare întocmită de",
+      value: preparedBy,
+      onChange: setPreparedBy,
+      minLength: 2,
+      maxLength: 40,
+      placeholder: "Ex.: Ion Pop",
     },
   ];
 
@@ -73,8 +110,8 @@ export function CurrentUnitGeneralDataPage() {
             onSubmit={(event) => {
               event.preventDefault();
 
-              if (areUnitDetailsFilled) {
-                navigate("/informatii-verificare-curenta");
+              if (areAllDetailsFilled) {
+                navigate("/verificari");
               }
             }}
             className="space-y-5"
@@ -118,10 +155,10 @@ export function CurrentUnitGeneralDataPage() {
             <div className="flex flex-col items-center pt-5">
               <button
                 type="submit"
-                disabled={!areUnitDetailsFilled}
+                disabled={!areAllDetailsFilled}
                 className="group inline-flex items-center justify-center gap-3 rounded-xl border border-blue-400/40 bg-blue-600 px-8 py-3.5 text-sm font-semibold tracking-wide text-white shadow-lg shadow-blue-950/30 transition-all duration-300 enabled:hover:-translate-y-1 enabled:hover:bg-blue-500 enabled:hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:border-white/10 disabled:bg-slate-400/30 disabled:text-slate-300 disabled:shadow-none"
               >
-                <span className="uppercase">continuați</span>
+                <span className="uppercase">către lista de verificări</span>
                 <ChevronsRight />
               </button>
             </div>

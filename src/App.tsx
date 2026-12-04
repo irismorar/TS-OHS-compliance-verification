@@ -35,7 +35,6 @@ import { NoiseChecklistPage } from "./components/pages/NoiseChecklistPage";
 import { FormDocumentPage } from "./components/pages/FormDocumentPage";
 import { Route, Routes } from "react-router";
 import { ChecklistPageLayout } from "./components/ChecklistPageLayout/ChecklistPageLayout";
-import { CurrentUnitSpecificDataPage } from "./components/pages/CurrentUnitSpecificDataPage";
 
 export default function App() {
   return (
@@ -45,10 +44,6 @@ export default function App() {
         <Route
           path="informatii-unitate-verificata"
           element={<CurrentUnitGeneralDataPage />}
-        />
-        <Route
-          path="informatii-verificare-curenta"
-          element={<CurrentUnitSpecificDataPage />}
         />
         <Route path="verificari">
           <Route index element={<VerificationChecklistsPage />} />

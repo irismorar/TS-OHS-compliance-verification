@@ -14,6 +14,11 @@ export function useUnitDetails() {
     unitIdentificationNumber.trim() !== "" &&
     unitRegisteredOfficeAddress.trim() !== "";
 
+  const areVerificationDetailsFilled =
+    verifiedSystemName.trim() !== "" &&
+    ssmWorkersNames.trim() !== "" &&
+    preparedBy.trim() !== "";
+
   // Clears the current verification's details; the unit details are kept
   function resetVerificationDetails() {
     setVerifiedSystemName("");
@@ -29,6 +34,7 @@ export function useUnitDetails() {
     unitRegisteredOfficeAddress,
     setUnitRegisteredOfficeAddress,
     areUnitDetailsFilled,
+    areVerificationDetailsFilled,
     verifiedSystemName,
     setVerifiedSystemName,
     ssmWorkersNames,
