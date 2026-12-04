@@ -32,8 +32,8 @@ export function CurrentUnitGeneralDataPage() {
       value: unitName,
       onChange: setUnitName,
       minLength: 5,
-      maxLength: 37,
-      placeholder: "Ex.: SC ___ SRL",
+      maxLength: 40,
+      placeholder: "Ex.: SC ALFA SRL",
     },
     {
       id: "unit-identification-number",
@@ -41,8 +41,8 @@ export function CurrentUnitGeneralDataPage() {
       value: unitIdentificationNumber,
       onChange: setUnitIdentificationNumber,
       minLength: 4,
-      maxLength: 13,
-      placeholder: "Ex.: J___/___/___",
+      maxLength: 20,
+      placeholder: "Ex.: J12345678",
     },
     {
       id: "unit-registered-office-address",
@@ -51,7 +51,8 @@ export function CurrentUnitGeneralDataPage() {
       onChange: setUnitRegisteredOfficeAddress,
       minLength: 3,
       maxLength: 70,
-      placeholder: "Ex.: str. ___ nr. ___ loc. ___ jud. ___",
+      placeholder:
+        "Ex.: Piața Eroii Revoluției, nr.5, loc. Satu Mare, jud. Satu Mare",
     },
     {
       id: "verified-system-name",
@@ -59,8 +60,8 @@ export function CurrentUnitGeneralDataPage() {
       value: verifiedSystemName,
       onChange: setVerifiedSystemName,
       minLength: 2,
-      maxLength: 37,
-      placeholder: "Ex.: Atelierul de croitorie nr.2",
+      maxLength: 50,
+      placeholder: "Ex.: Atelierul de mecanică 3",
     },
     {
       id: "ssm-workers-name",
@@ -68,8 +69,8 @@ export function CurrentUnitGeneralDataPage() {
       value: ssmWorkersNames,
       onChange: setSsmWorkersName,
       minLength: 4,
-      maxLength: 13,
-      placeholder: "Ex.: Radu Ionescu, Ion Pop",
+      maxLength: 100,
+      placeholder: "Ex.: Ion Popescu, Maria Ionescu",
     },
     {
       id: "verification-prepared-by",
@@ -77,8 +78,8 @@ export function CurrentUnitGeneralDataPage() {
       value: preparedBy,
       onChange: setPreparedBy,
       minLength: 2,
-      maxLength: 40,
-      placeholder: "Ex.: Ion Pop",
+      maxLength: 100,
+      placeholder: "Ex.: Ion Popescu",
     },
   ];
 
