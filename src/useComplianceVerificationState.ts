@@ -32,6 +32,7 @@ export function useComplianceVerificationState() {
     setQuestionAdditionalNotes,
     computeQuestionRiskFactor,
     computeRiskTotals,
+    autoFillUnansweredQuestions,
   } = useQuestions();
 
   return {
@@ -65,5 +66,6 @@ export function useComplianceVerificationState() {
     setQuestionAdditionalNotes,
     computeQuestionRiskFactor,
     computeRiskTotals,
+    autoFillUnansweredQuestions,
   };
 }
