@@ -1,6 +1,10 @@
 import { QUESTION_DEFAULT_ANSWER } from "../../data/QUESTION_DEFAULT_ANSWER";
 import { RiskPieChart } from "../RiskPieChart/RiskPieChart";
 import { useComplianceVerificationContext } from "../../ComplianceVerificationContext";
+import {
+  PROBABILITY_LABELS,
+  SEVERITY_LABELS,
+} from "../RiskTable/RISK_TABLE_LABELS";
 import { RotateCcw } from "lucide-react";
 import { useNavigate } from "react-router";
 
@@ -114,9 +118,7 @@ export function FormDocumentPage() {
               <table className="w-full border-collapse text-sm print:text-[10px]">
                 <thead>
                   <tr className="bg-slate-900 text-left text-white print:bg-slate-200 print:text-black">
-                    <th className="w-[38%] border border-slate-400 p-3">
-                      Întrebare
-                    </th>
+                    <th className="border border-slate-400 p-3">Întrebare</th>
                     <th className="w-[8%] border border-slate-400 p-3 text-center">
                       Răspuns
                     </th>
@@ -129,7 +131,7 @@ export function FormDocumentPage() {
                     <th className="w-[10%] border border-slate-400 p-3 text-center">
                       Risc
                     </th>
-                    <th className="w-[28%] border border-slate-400 p-3">
+                    <th className="w-[40%] border border-slate-400 p-3">
                       Măsură / Observații
                     </th>
                   </tr>
@@ -174,11 +176,15 @@ export function FormDocumentPage() {
                         </td>
 
                         <td className="border border-slate-400 p-3 text-center">
-                          {question.severity ?? "-"}
+                          {question.severity !== null
+                            ? SEVERITY_LABELS[question.severity]
+                            : "-"}
                         </td>
 
                         <td className="border border-slate-400 p-3 text-center">
-                          {question.probability ?? "-"}
+                          {question.probability !== null
+                            ? PROBABILITY_LABELS[question.probability]
+                            : "-"}
                         </td>
 
                         <td
