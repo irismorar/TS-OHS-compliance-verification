@@ -121,10 +121,10 @@ export function FormDocumentPage() {
                       Răspuns
                     </th>
                     <th className="w-[8%] border border-slate-400 p-3 text-center">
-                      G
+                      Gravitate
                     </th>
                     <th className="w-[8%] border border-slate-400 p-3 text-center">
-                      P
+                      Probabilitate
                     </th>
                     <th className="w-[10%] border border-slate-400 p-3 text-center">
                       Risc
@@ -212,7 +212,7 @@ export function FormDocumentPage() {
         </section>
 
         {/* Piechart area */}
-        <section className="mt-20 mb-20 print:my-6 print:break-inside-avoid">
+        <section className="mt-20 mb-20 print:mt-0 print:mb-6 print:break-before-page print:break-inside-avoid">
           <section className="grid grid-cols-[3fr_1fr] items-center rounded-2xl border border-slate-200 bg-white p-8 shadow-lg print:grid-cols-[2fr_1fr] print:gap-6 print:p-5 print:shadow-none">
             <section>
               <h3 className="mb-6 text-center text-2xl font-bold text-slate-800 print:mb-4 print:text-lg">
